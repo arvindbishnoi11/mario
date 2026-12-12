@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LLR — Losted Love Reincarnage | Endless Love Rescue</title>
+<meta name="description" content="LLR Losted Love Reincarnage — an endless journey to rescue your love from monsters. Fight, level up, unlock unique powers!">
+<link rel="icon" href="assets/opt/logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ===== GAME CANVAS ===== -->
+  <div id="game-wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hp-bar"><div id="hp-fill"></div><span id="hp-text">100</span></div>
+          <div class="xp-bar"><div id="xp-fill"></div><span id="lvl-text">LV 1</span></div>
+        </div>
+        <div class="hud-center">
+          <div id="dist-text">0 m</div>
+          <div id="score-text">❤️ 0</div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-pause" class="icon-btn" title="Pause (P)">⏸</button>
+          <button id="btn-mute" class="icon-btn" title="Mute (M)">🔊</button>
+        </div>
+      </div>
+      <div id="boss-bar" class="hidden">
+        <div id="boss-name">RAKSHAS RAJ</div>
+        <div class="boss-track"><div id="boss-fill"></div></div>
+      </div>
+      <div id="power-hud"></div>
+      <div id="toast"></div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch" class="hidden">
+      <div class="touch-left">
+        <button class="tbtn" id="t-left">◀</button>
+        <button class="tbtn" id="t-right">▶</button>
+      </div>
+      <div class="touch-right">
+        <button class="tbtn small" id="t-atk">⚔</button>
+        <button class="tbtn small" id="t-spec">✨</button>
+        <button class="tbtn" id="t-jump">▲</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN MENU ===== -->
+  <section id="menu" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-card">
+      <img id="menu-logo" src="assets/opt/logo.jpg" alt="LLR emblem">
+      <h1 class="title">LLR</h1>
+      <p class="subtitle">LOSTED LOVE REINCARNAGE</p>
+      <p class="tagline">Monsters took your love… <b>Endless Journey</b> se wapas lao! 💔➡️❤️</p>
+
+      <div class="story-row">
+        <div class="char-card">
+          <img src="sprites/hero.png" alt="Hero Aarav">
+          <div><b>AARAV</b><span>The Lover Hero</span></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="char-card">
+          <img src="sprites/heroine.png" alt="Princess Mira">
+          <div><b>MIRA</b><span>Kidnapped Love</span></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="char-card boss-card">
+          <img src="sprites/boss.png" alt="Boss Rakshas Raj">
+          <div><b>RAKSHAS RAJ</b><span>Monster King</span></div>
+        </div>
+      </div>
+
+      <div class="menu-btns">
+        <button id="btn-play" class="btn primary big">▶ &nbsp;START JOURNEY</button>
+        <button id="btn-how" class="btn">🎮 HOW TO PLAY</button>
+        <button id="btn-reset" class="btn ghost">🗑 Reset Progress</button>
+      </div>
+
+      <div id="save-info" class="save-info hidden"></div>
+
+      <div class="controls-hint">
+        <span>⬅ ➡ / A D — Move</span><span>SPACE / W — Jump ×2</span><span>J — Attack</span><span>K — Special</span><span>L — Dash</span><span>P — Pause</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO PLAY / ONBOARDING ===== -->
+  <section id="howto" class="screen hidden">
+    <div class="panel">
+      <h2>🎮 How to Play</h2>
+      <p class="panel-sub">Skip anytime — seekho khelte-khelte!</p>
+      <div class="how-grid">
+        <div class="how-item"><span class="key">← →</span><p><b>Move</b> — daudo, platforms par chadho</p></div>
+        <div class="how-item"><span class="key">SPACE</span><p><b>Jump ×2</b> — double tap = double jump</p></div>
+        <div class="how-item"><span class="key">J</span><p><b>Attack</b> — sword se monsters ko maro</p></div>
+        <div class="how-item"><span class="key">K</span><p><b>Special</b> — unlocked power use karo</p></div>
+        <div class="how-item"><span class="key">L</span><p><b>Dash</b> — tez dodge / gap cross</p></div>
+        <div class="how-item"><span class="key">❤️</span><p><b>Love Shards</b> — collect karo, heal + score</p></div>
+      </div>
+      <div class="goal-box">
+        <b>🎯 Goal:</b> Endless journey me aage badho, monsters ko harao, <b>Level Up</b> par nayi Unique Powers chuno, aur har <b>1000m</b> par Boss <b>Rakshas Raj</b> ko hara kar <b>Mira</b> ko rescue karo!
+      </div>
+      <div class="panel-btns">
+        <button id="btn-how-start" class="btn primary big">▶ START NOW</button>
+        <button id="btn-how-back" class="btn">← Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEVEL UP ===== -->
+  <section id="levelup" class="screen hidden">
+    <div class="panel">
+      <h2>⭐ LEVEL UP! <span id="lu-level"></span></h2>
+      <p class="panel-sub">Ek Unique Power chuno:</p>
+      <div id="power-choices" class="power-choices"></div>
+    </div>
+  </section>
+
+  <!-- ===== PAUSE ===== -->
+  <section id="pause" class="screen hidden">
+    <div class="panel small-panel">
+      <h2>⏸ Paused</h2>
+      <div class="panel-btns col">
+        <button id="btn-resume" class="btn primary big">▶ Resume</button>
+        <button id="btn-restart" class="btn">↻ Restart Journey</button>
+        <button id="btn-quit" class="btn ghost">🏠 Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GAME OVER ===== -->
+  <section id="gameover" class="screen hidden">
+    <div class="panel">
+      <h2 class="red">💀 GAME OVER</h2>
+      <p class="panel-sub">Aarav gir gaya… lekin pyaar haar nahi manta!</p>
+      <div class="stats" id="go-stats"></div>
+      <div class="panel-btns">
+        <button id="btn-retry" class="btn primary big">↻ TRY AGAIN</button>
+        <button id="btn-go-menu" class="btn">🏠 Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VICTORY ===== -->
+  <section id="victory" class="screen hidden">
+    <div class="panel">
+      <h2 class="gold">👑 MIRA RESCUED!</h2>
+      <p class="panel-sub">Rakshas Raj hara diya! Pyaar jeet gaya! ❤️</p>
+      <img src="sprites/heroine.png" class="victory-img" alt="Mira rescued">
+      <div class="stats" id="vic-stats"></div>
+      <div class="panel-btns">
+        <button id="btn-again" class="btn primary big">▶ ENDLESS MODE</button>
+        <button id="btn-vic-menu" class="btn">🏠 Menu</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
